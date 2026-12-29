@@ -18,7 +18,6 @@
       const isFollowing = new URLSearchParams(search).get('variant') === 'following';
       return settings.followingFeed && !isFollowing ? home : null;
     }
-    if (settings.blockExplore && /^\/explore\/?$/.test(pathname)) return home;
     if (!settings.blockReels) return null;
     if (/^\/reels\/?$/.test(pathname)) return home;
 
@@ -47,11 +46,13 @@
       else console.warn('[Following Only] Redirect stopped: Instagram keeps redirecting back.');
     }
 
-    // A post opened from the feed is a dialog on top of the feed,
-    // so the feed state stays unchanged on /p/ and /reel/.
+    // A post opened from the feed or Explore is a dialog on top of that page,
+    // so the page state stays unchanged on /p/ and /reel/.
     const isPost = /^\/(p|reel)\//.test(location.pathname);
     if (!isPost) {
-      document.documentElement.toggleAttribute('data-ifo-feed', location.pathname === '/');
+      const root = document.documentElement;
+      root.toggleAttribute('data-ifo-feed', location.pathname === '/');
+      root.toggleAttribute('data-ifo-explore', /^\/explore(\/search)?\/?$/.test(location.pathname));
     }
   }
 

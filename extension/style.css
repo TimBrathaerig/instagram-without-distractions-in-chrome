@@ -1,12 +1,14 @@
 /*
  * content.js sets on <html>:
- *   data-ifo-off   names of the settings that are switched off
- *   data-ifo-feed  present while the feed is shown
+ *   data-ifo-off      names of the settings that are switched off
+ *   data-ifo-feed     present while the feed is shown
+ *   data-ifo-explore  present while Explore is shown (not on search result pages)
  */
 
-/* Menu items for Reels and Explore */
+/* Menu item for Reels */
 html:not([data-ifo-off~="blockReels"]) a[href="/reels/"],
-html:not([data-ifo-off~="blockExplore"]) a[href="/explore/"],
+/* Everything below the search field on Explore. The page itself stays, because it is also Instagram's search. */
+html[data-ifo-explore]:not([data-ifo-off~="hideExplorePosts"]) main > div > div:has(input) ~ div,
 /* "Suggested for you" (marked by content.js) */
 html:not([data-ifo-off~="hideSuggestions"]) [data-ifo-suggestions] {
   display: none !important;

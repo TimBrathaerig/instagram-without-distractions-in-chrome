@@ -4,7 +4,7 @@
 const DEFAULT_SETTINGS = Object.freeze({
   followingFeed: true,
   blockReels: true,
-  blockExplore: true,
+  hideExplorePosts: true,
   hideFeedReels: true,
   hideSuggestions: true,
 });

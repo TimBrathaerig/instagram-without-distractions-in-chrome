@@ -2,7 +2,7 @@
   "description": { "message": "Opens Instagram on your Following feed and hides Reels, Explore and suggestions." },
   "followingFeed": { "message": "Always open the Following feed" },
   "blockReels": { "message": "Block the Reels tab" },
-  "blockExplore": { "message": "Block the Explore page" },
+  "hideExplorePosts": { "message": "Hide posts on the Explore page" },
   "hideFeedReels": { "message": "Hide Reels in the feed" },
   "hideSuggestions": { "message": "Hide “Suggested for you”" }
 }

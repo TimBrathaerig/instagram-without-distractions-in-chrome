@@ -11,7 +11,7 @@ Each one can be switched off in the popup:
 
 - Always open the Following feed
 - Block the Reels tab
-- Block the Explore page
+- Hide the posts on the Explore page (search stays)
 - Hide Reels in the feed
 - Hide "Suggested for you"
 
