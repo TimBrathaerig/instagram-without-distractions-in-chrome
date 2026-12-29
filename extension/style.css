@@ -7,9 +7,30 @@
 /* Menu items for Reels and Explore */
 html:not([data-ifo-off~="blockReels"]) a[href="/reels/"],
 html:not([data-ifo-off~="blockExplore"]) a[href="/explore/"],
-/* Reels in the feed. Links to /reels/audio/ are skipped: they only name the music, which photo posts can have too. */
-html[data-ifo-feed]:not([data-ifo-off~="hideFeedReels"]) main article:has(a[href*="/reel/"], a[href^="/reels/"]:not([href^="/reels/audio/"])),
 /* "Suggested for you" (marked by content.js) */
 html:not([data-ifo-off~="hideSuggestions"]) [data-ifo-suggestions] {
   display: none !important;
+}
+
+/*
+ * Reels in the feed. Instagram only keeps the posts near the viewport in the page and
+ * uses their position to decide which ones. A Reel therefore has to keep a position:
+ * with display: none on the article, the feed jumps back or stays empty when scrolling.
+ * For the same reason, Chrome must not correct the scroll position on its own.
+ *
+ * Links to /reels/audio/ are skipped: they only name the music, which photo posts can have too.
+ */
+html[data-ifo-feed]:not([data-ifo-off~="hideFeedReels"]) {
+  overflow-anchor: none;
+
+  & main article:has(a[href*="/reel/"], a[href^="/reels/"]:not([href^="/reels/audio/"])) {
+    height: 1px !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+
+    & > * {
+      display: none !important;
+    }
+  }
 }
