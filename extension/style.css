@@ -7,8 +7,8 @@
 /* Menu items for Reels and Explore */
 html:not([data-ifo-off~="blockReels"]) a[href="/reels/"],
 html:not([data-ifo-off~="blockExplore"]) a[href="/explore/"],
-/* Reels in the feed */
-html[data-ifo-feed]:not([data-ifo-off~="hideFeedReels"]) main article:has(a[href*="/reel/"]),
+/* Reels in the feed. Links to /reels/audio/ are skipped: they only name the music, which photo posts can have too. */
+html[data-ifo-feed]:not([data-ifo-off~="hideFeedReels"]) main article:has(a[href*="/reel/"], a[href^="/reels/"]:not([href^="/reels/audio/"])),
 /* "Suggested for you" (marked by content.js) */
 html:not([data-ifo-off~="hideSuggestions"]) [data-ifo-suggestions] {
   display: none !important;
