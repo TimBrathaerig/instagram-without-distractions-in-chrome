@@ -1,0 +1,8 @@
+{
+  "description": { "message": "Öffnet Instagram im „Gefolgt“-Feed und blendet Reels, Explore und Vorschläge aus." },
+  "followingFeed": { "message": "Immer den „Gefolgt“-Feed öffnen" },
+  "blockReels": { "message": "Reels-Tab sperren" },
+  "blockExplore": { "message": "Explore-Seite sperren" },
+  "hideFeedReels": { "message": "Reels im Feed ausblenden" },
+  "hideSuggestions": { "message": "„Vorgeschlagen für dich“ ausblenden" }
+}

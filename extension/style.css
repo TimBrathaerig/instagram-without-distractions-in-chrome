@@ -1,0 +1,15 @@
+/*
+ * content.js sets on <html>:
+ *   data-ifo-off   names of the settings that are switched off
+ *   data-ifo-feed  present while the feed is shown
+ */
+
+/* Menu items for Reels and Explore */
+html:not([data-ifo-off~="blockReels"]) a[href="/reels/"],
+html:not([data-ifo-off~="blockExplore"]) a[href="/explore/"],
+/* Reels in the feed */
+html[data-ifo-feed]:not([data-ifo-off~="hideFeedReels"]) main article:has(a[href*="/reel/"]),
+/* "Suggested for you" (marked by content.js) */
+html:not([data-ifo-off~="hideSuggestions"]) [data-ifo-suggestions] {
+  display: none !important;
+}
